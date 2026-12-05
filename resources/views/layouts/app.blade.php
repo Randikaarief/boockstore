@@ -15,6 +15,11 @@
 </head>
 <body class="bg-[#F8F6F0] font-sans antialiased text-[#181511] min-h-screen flex flex-col selection:bg-[#C58B38] selection:text-white">
 
+@php
+    $sharedGenres = \App\Models\Genre::all();
+@endphp
+
+@unless(request()->routeIs('login', 'register', 'password.*', 'verification.*'))
 {{-- ═══════════════════════════ FLOATING GLASS NAVBAR ═══════════════════════════ --}}
 <header class="sticky top-3 z-50 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full transition-all">
     <div class="glass-nav rounded-2xl shadow-lg px-4 sm:px-6 py-3">
@@ -42,9 +47,6 @@
                 </a>
 
                 {{-- Dropdown Kategori --}}
-                @php
-                    $sharedGenres = \App\Models\Genre::all();
-                @endphp
                 <div class="relative dropdown-trigger">
                     <button type="button" class="nav-pill {{ request('genre') ? 'active' : '' }}">
                         <span>Kategori</span>
@@ -249,6 +251,7 @@
     </div>
 </header>
 {{-- ═══════════════════════════ /NAVBAR ═══════════════════════════ --}}
+@endunless
 
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
     @yield('content')
@@ -276,6 +279,7 @@
     </div>
 @endif
 
+@unless(request()->routeIs('login', 'register', 'password.*', 'verification.*'))
 {{-- Footer --}}
 <footer class="bg-[#181511] text-[#F8F6F0] mt-20 pt-14 pb-10 border-t border-[#E8E2D5]/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -342,6 +346,7 @@
         </div>
     </div>
 </footer>
+@endunless
 
 </body>
 </html>
